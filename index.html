@@ -163,6 +163,7 @@ footer { position: relative; z-index: 1; text-align: center; color: var(--muted)
     <a href="#home" data-tab="home">HOME</a>
     <a href="#about" data-tab="about">ちときんとは</a>
     <a href="#records" data-tab="records">これまでの記録</a>
+    <a href="#zukan" data-tab="zukan">ちときん図鑑</a>
   </nav>
 
   <main>
@@ -203,9 +204,10 @@ footer { position: relative; z-index: 1; text-align: center; color: var(--muted)
       <section class="about">
         <h2><svg width="28" height="28"><use href="#plt"/></svg>ちときんとは</h2>
         <div class="card">
-          <p>英語名は「Japanese Study Group on Hematology and Infectious Diseases」、略称は「JHID」です。</p>
           <p>血液内科（<b class="c1">血</b>＝ち）医と、感染症内科（<b class="c3">菌</b>＝きん）医が集まって、血液疾患の領域で起こる感染症について学ぶ会です。</p>
-          <p>お酒を飲みながら、気楽に参加できる雰囲気でやっています。毎回の発表の記録は、「これまでの記録」に残していきます。</p>
+          <p>お酒を飲みながら、気楽に参加できる雰囲気でやっています。</p>
+          <p>英語名は「Japanese Study Group on Hematology and Infectious Diseases」、略称は「JHID」です。</p>
+          <p>毎回の発表の記録は、「これまでの記録」に残していきます。</p>
           <p>開催は1〜2か月に1回、Zoomでのオンラインです。</p>
         </div>
         <a class="more" href="#home" style="justify-self:start">参加するには →</a>
@@ -219,6 +221,22 @@ footer { position: relative; z-index: 1; text-align: center; color: var(--muted)
         <div class="posts" id="all"></div>
       </section>
     </div>
+
+    <!-- ちときん図鑑 -->
+    <div class="view" id="v-zukan" hidden>
+      <section>
+        <h2><svg width="46" height="26"><use href="#bacillus"/></svg>ちときん図鑑</h2>
+        <div class="card">
+          <p>顕微鏡をのぞくと出会える「血」と「菌」を集めた図鑑です。グラム染色の写真に、短い解説を添えて紹介します。主役は細菌ですが、ときどき血球なども登場します。徐々に増やしていく予定です。お楽しみに！</p>
+        </div>
+        <article class="card post">
+          <header><h3><i lang="la">Clostridium innocuum</i></h3></header>
+          <img src="images/clostridium_innocuum.jpg" width="1400" height="1050" style="height:auto;border-radius:14px" alt="血液培養のグラム染色像。紫色に染まった細い桿菌が散在している">
+          <dl><dt>検体</dt><dd>血液培養</dd><dt>染色</dt><dd>グラム染色</dd></dl>
+          <div class="sum"><span class="k">解説</span><p><i lang="la">C. innocuum</i>は、免疫不全者の菌血症の原因となることがある。この菌は、バンコマイシンをはじめとする嫌気性菌感染症の治療に用いられる複数の薬剤に対して耐性を示すことがある。ピペラシリンタゾバクタムには感性である。</p></div>
+        </article>
+      </section>
+    </div>
   </main>
 </div>
 
@@ -228,12 +246,16 @@ footer { position: relative; z-index: 1; text-align: center; color: var(--muted)
 /* ===== ここを書き換えると内容が変わります ===== */
 /* 次回の予定。決まっていないときは null のままにします。
    決まったら { date: "2026年12月18日（金）", time: "20:00〜21:30", theme: "テーマ", speaker: "発表者" } のように書きます。 */
-var NEXT = { date: "2026年11月19日（木）", time: "20:00〜", theme: "抗真菌薬の血中濃度" };
+var NEXT = { date: "未定", theme: "HTLV-1の針刺し", speaker: "尾﨑正英（大阪国際がんセンター 感染症内科）" };
 
 /* 1回につき1記事。順番は自動で、日付の新しいものが上になります。
    date は「年-月-日」で入力します。links は資料などのリンク（任意）。
    sample:true は記入例の目印です。本物を入れたら消します。 */
 var POSTS = [
+  { no: "第5回", date: "2026-11-19", theme: "抗真菌薬の血中濃度", speaker: "森本将矢（和歌山県立医科大学附属病院 感染制御部）",
+    count: 9,
+    summary: "", /* まとめが分かったら入れます */
+    links: [] },
   { no: "第4回", date: "2026-09-10", theme: "造血幹細胞移植後の角化型疥癬", speaker: "尾﨑正英（大阪国際がんセンター 感染症内科）",
     count: null, /* 参加者数が分かったら数字を入れます */
     summary: "移植後の角化型疥癬は、GVHDとの鑑別が難しくなります。皮膚に牡蠣の殻様の見た目があれば、角化型疥癬を疑うポイントかもしれません。",
@@ -267,7 +289,7 @@ function postCard(r) {
   a.appendChild(h);
   var dl = el("dl"); dlRow(dl, "発表日", fmt(r.date)); dlRow(dl, "発表者", r.speaker); if (r.count != null) dlRow(dl, "参加者数", r.count + "名");
   a.appendChild(dl);
-  var s = el("div", "sum"); s.appendChild(el("span", "k", "まとめ")); s.appendChild(el("p", "", r.summary)); a.appendChild(s);
+  if (r.summary) { var s = el("div", "sum"); s.appendChild(el("span", "k", "まとめ")); s.appendChild(el("p", "", r.summary)); a.appendChild(s); }
   (r.links || []).forEach(function (l) { var x = el("a", "res", l.label); x.href = l.url; x.target = "_blank"; x.rel = "noopener"; a.appendChild(x); });
   return a;
 }
@@ -298,7 +320,7 @@ fill("all", sorted);
 })();
 
 /* タブ切り替え */
-var TABS = ["home", "about", "records"];
+var TABS = ["home", "about", "records", "zukan"];
 function route() {
   var t = location.hash.replace("#", ""); if (TABS.indexOf(t) < 0) t = "home";
   TABS.forEach(function (n) { document.getElementById("v-" + n).hidden = n !== t; });
