@@ -1,0 +1,313 @@
+<!doctype html><html lang="ja"><head><meta charset=utf-8><title>ちときん</title><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap">
+<style>
+/* Layout: 上にタブ、その下に1カラムの本文。血球と菌のアイコンを背景に散らす */
+:root {
+  --bg: #fff6f4;
+  --surface: #ffffff;
+  --fg: #4a2f35;
+  --muted: #8a6d73;
+  --line: #f3d9d9;
+  --red: #ec6a7c;
+  --green: #63b98a;
+  --purple: #a998e0;
+  --yellow: #f2c35a;
+  --font: "Zen Maru Gothic", "Hiragino Maru Gothic ProN", "Hiragino Sans", "Yu Gothic", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #2b1c21; --surface: #382529; --fg: #fbe9e9; --muted: #cba9ad; --line: #55383e;
+    --red: #f08797; --green: #7fd0a3; --purple: #bfb0ee; --yellow: #f5cf78;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #2b1c21; --surface: #382529; --fg: #fbe9e9; --muted: #cba9ad; --line: #55383e;
+  --red: #f08797; --green: #7fd0a3; --purple: #bfb0ee; --yellow: #f5cf78;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--font); font-size: 16px; line-height: 1.85;
+  padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0;
+  position: relative; overflow-x: hidden;
+}
+.bg { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.bg svg { position: absolute; opacity: .55; }
+.bg .f { animation: float 9s ease-in-out infinite; }
+.bg .f:nth-child(2n) { animation-duration: 12s; animation-delay: -4s; }
+.bg .f:nth-child(3n) { animation-duration: 15s; animation-delay: -8s; }
+@keyframes float { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-10px) rotate(6deg); } }
+@media (prefers-reduced-motion: reduce) { .bg .f { animation: none; } }
+@media (max-width: 640px) { .bg svg { opacity: .35; } }
+
+.wrap { position: relative; z-index: 1; max-width: 680px; margin: 0 auto; }
+nav { padding-block: 18px 0; display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+nav a { text-decoration: none; color: var(--fg); font-weight: 700; font-size: 15px; padding: 6px 18px; border-radius: 999px; border: 1.5px solid transparent; }
+nav a:hover { border-color: var(--line); }
+nav a[aria-current="page"] { background: var(--surface); border-color: var(--line); color: var(--red); }
+
+main { padding-block: 32px 40px; display: grid; gap: 40px; }
+.view[hidden] { display: none; }
+.view { display: grid; gap: 40px; }
+h1, h2, h3 { line-height: 1.35; text-wrap: balance; margin: 0; }
+p { margin: 0; }
+.hero { text-align: center; display: grid; gap: 14px; justify-items: center; }
+.hero .logo { display: flex; gap: 10px; align-items: center; }
+.hero h1 { font-size: clamp(44px, 12vw, 68px); font-weight: 700; letter-spacing: .08em; }
+.c1 { color: var(--red); } .c3 { color: var(--green); }
+.hero p { color: var(--muted); font-weight: 500; }
+.hero p.en { font-size: 14px; letter-spacing: .02em; margin-top: -6px; text-wrap: balance; }
+.hero p.en b { color: var(--fg); }
+.chip { display: inline-flex; background: var(--surface); border: 1.5px solid var(--line); border-radius: 999px; padding: 4px 16px; font-size: 14px; }
+
+section { display: grid; gap: 14px; }
+h2 { font-size: 22px; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+h2 svg { flex: none; }
+.card { background: var(--surface); border: 1.5px solid var(--line); border-radius: 22px; padding: 22px; }
+
+.next .label { font-size: 13px; font-weight: 700; letter-spacing: .1em; color: var(--red); }
+dl { margin: 8px 0 0; display: grid; grid-template-columns: 5.5em 1fr; gap: 6px 12px; }
+dt { color: var(--muted); font-size: 14px; } dd { margin: 0; font-weight: 500; min-width: 0; overflow-wrap: anywhere; }
+.big { font-size: 20px; font-weight: 700; }
+.tbd { display: flex; gap: 14px; align-items: center; }
+.tbd svg { flex: none; }
+.note { color: var(--muted); font-size: 14px; }
+
+/* 記事カード */
+.posts { display: grid; gap: 16px; }
+.post { display: grid; gap: 12px; }
+.post header { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+.post .no { background: var(--green); color: var(--surface); font-weight: 700; border-radius: 14px; padding: 1px 12px; font-size: 14px; white-space: nowrap; }
+.post h3 { font-size: 18px; flex: 1 1 14em; min-width: 0; overflow-wrap: anywhere; }
+.post dl { margin: 0; }
+.post .sum { border-top: 1.5px dashed var(--line); padding-top: 12px; overflow-wrap: anywhere; }
+.post .sum .k { font-size: 13px; font-weight: 700; color: var(--green); letter-spacing: .06em; display: block; }
+.badge { font-size: 12px; font-weight: 700; background: var(--yellow); color: #4a2f35; border-radius: 8px; padding: 1px 8px; }
+.more { justify-self: end; color: var(--red); font-weight: 700; text-decoration: none; }
+.more:hover { text-decoration: underline; }
+.post a.res { color: var(--red); font-weight: 700; }
+
+.btn { display: inline-block; text-decoration: none; font-size: 15px; font-weight: 700; color: var(--surface); background: var(--red); border-radius: 999px; padding: 8px 24px; }
+.btn:hover { filter: brightness(1.06); }
+/* フォーム（旧） */
+form { display: grid; gap: 14px; }
+label { display: grid; gap: 4px; font-weight: 700; font-size: 14px; }
+label small { font-weight: 400; color: var(--muted); }
+input, textarea { font: inherit; font-weight: 400; color: var(--fg); background: var(--bg); border: 1.5px solid var(--line); border-radius: 14px; padding: 9px 14px; width: 100%; min-width: 0; }
+textarea { min-height: 84px; resize: vertical; }
+button { font: inherit; font-size: 15px; font-weight: 700; color: var(--surface); background: var(--red); border: 0; border-radius: 999px; padding: 8px 24px; cursor: pointer; justify-self: start; }
+button:hover { filter: brightness(1.06); }
+:focus-visible { outline: 3px solid var(--purple); outline-offset: 2px; }
+.out { display: grid; gap: 10px; border-top: 1.5px dashed var(--line); padding-top: 14px; }
+.out pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--font); background: var(--bg); border: 1.5px dashed var(--line); border-radius: 14px; padding: 12px 14px; font-size: 14px; }
+.out[hidden] { display: none; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.addr { font-weight: 700; overflow-wrap: anywhere; min-width: 0; }
+
+.about p + p { margin-top: 10px; }
+footer { position: relative; z-index: 1; text-align: center; color: var(--muted); font-size: 13px; padding-block: 8px 48px; }
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="rbc" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="21" fill="var(--red)"/>
+      <ellipse cx="24" cy="24" rx="10" ry="8" fill="#000" opacity=".12"/>
+      <ellipse cx="22" cy="21" rx="6" ry="4" fill="#fff" opacity=".35"/>
+    </symbol>
+    <symbol id="wbc" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="21" fill="var(--purple)"/>
+      <g fill="#fff" opacity=".7"><circle cx="19" cy="21" r="7"/><circle cx="29" cy="25" r="7"/><circle cx="22" cy="30" r="5"/></g>
+      <circle cx="18" cy="10" r="1.6" fill="#fff" opacity=".8"/>
+    </symbol>
+    <symbol id="plt" viewBox="0 0 48 48">
+      <g stroke="var(--yellow)" stroke-width="5" stroke-linecap="round" fill="none">
+        <path d="M24 24L24 6M24 24L43 19M24 24L34 42M24 24L11 38M24 24L5 20"/>
+      </g>
+      <ellipse cx="24" cy="24" rx="12" ry="11" fill="var(--yellow)"/>
+      <circle cx="20" cy="21" r="1.7" fill="#fff" opacity=".75"/><circle cx="27" cy="25" r="1.7" fill="#fff" opacity=".75"/><circle cx="21" cy="28" r="1.3" fill="#fff" opacity=".75"/>
+    </symbol>
+    <symbol id="bacillus" viewBox="0 0 64 36">
+      <g stroke="var(--green)" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M6 10c-3 2-3 5 0 7M6 22c-3 2-3 5 0 7M58 10c3 2 3 5 0 7M58 22c3 2 3 5 0 7"/></g>
+      <rect x="10" y="7" width="44" height="22" rx="11" fill="var(--green)"/>
+      <circle cx="22" cy="16" r="2" fill="#fff"/><circle cx="30" cy="20" r="2" fill="#fff"/>
+      <path d="M24 24q3 3 6 0" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="cocci" viewBox="0 0 56 48">
+      <g fill="var(--green)"><circle cx="16" cy="16" r="11"/><circle cx="36" cy="14" r="11"/><circle cx="27" cy="33" r="11"/></g>
+      <g fill="#fff" opacity=".75"><circle cx="13" cy="13" r="2.2"/><circle cx="33" cy="11" r="2.2"/><circle cx="24" cy="30" r="2.2"/></g>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="bg" aria-hidden="true">
+  <svg class="f" style="left:4%;top:6%" width="54" height="54"><use href="#rbc"/></svg>
+  <svg class="f" style="right:7%;top:4%" width="28" height="28"><use href="#plt"/></svg>
+  <svg class="f" style="left:12%;top:22%" width="64" height="36"><use href="#bacillus"/></svg>
+  <svg class="f" style="right:3%;top:20%" width="62" height="62"><use href="#wbc"/></svg>
+  <svg class="f" style="left:2%;top:42%" width="46" height="46"><use href="#wbc"/></svg>
+  <svg class="f" style="right:9%;top:46%" width="52" height="45"><use href="#cocci"/></svg>
+  <svg class="f" style="left:8%;top:64%" width="50" height="50"><use href="#rbc"/></svg>
+  <svg class="f" style="right:4%;top:70%" width="70" height="40"><use href="#bacillus"/></svg>
+  <svg class="f" style="left:3%;top:86%" width="28" height="28"><use href="#plt"/></svg>
+  <svg class="f" style="right:12%;top:90%" width="48" height="48"><use href="#rbc"/></svg>
+</div>
+
+<div class="wrap">
+  <nav aria-label="メインメニュー">
+    <a href="#home" data-tab="home">HOME</a>
+    <a href="#about" data-tab="about">ちときんとは</a>
+    <a href="#records" data-tab="records">これまでの記録</a>
+  </nav>
+
+  <main>
+    <!-- HOME -->
+    <div class="view" id="v-home" hidden>
+      <header class="hero">
+        <div class="logo" aria-hidden="true">
+          <svg width="40" height="40"><use href="#rbc"/></svg>
+          <svg width="46" height="26"><use href="#bacillus"/></svg>
+        </div>
+        <h1><span class="c1">ち</span>と<span class="c3">きん</span></h1>
+        <p>血液疾患領域の感染症を学ぶ会</p>
+        <p class="en">Japanese Study Group on Hematology and Infectious Diseases <b>(JHID)</b></p>      </header>
+
+      <section class="next" aria-labelledby="next-h">
+        <h2 id="next-h"><svg width="28" height="28"><use href="#wbc"/></svg>次回のちときん</h2>
+        <div class="card" id="next-card"></div>
+      </section>
+
+      <section aria-labelledby="latest-h">
+        <h2 id="latest-h"><svg width="28" height="28"><use href="#cocci"/></svg>これまでの記録</h2>
+        <div class="posts" id="latest"></div>
+        <a class="more" href="#records">すべての記録を見る →</a>
+      </section>
+
+      <section aria-labelledby="join-h">
+        <h2 id="join-h"><svg width="28" height="28"><use href="#rbc"/></svg>参加するには</h2>
+        <div class="card">
+          <p>参加を希望される方は、所属とお名前を送ってください。Zoomのリンクは、確認のうえ個別にお送りします。</p>
+          <p style="margin-top:14px"><a class="btn" id="join-link" href="https://docs.google.com/forms/d/e/1FAIpQLSd4E_Fpf-jBCKiMjcx8EocxxAyHenMCwqKLSakiFnZOV2jvsg/viewform" target="_blank" rel="noopener">参加申込フォームを開く</a></p>
+          <p class="note" style="margin-top:8px">Googleフォームが別のタブで開きます。</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- ちときんとは -->
+    <div class="view" id="v-about" hidden>
+      <section class="about">
+        <h2><svg width="28" height="28"><use href="#plt"/></svg>ちときんとは</h2>
+        <div class="card">
+          <p>英語名は「Japanese Study Group on Hematology and Infectious Diseases」、略称は「JHID」です。</p>
+          <p>血液内科（<b class="c1">血</b>＝ち）医と、感染症内科（<b class="c3">菌</b>＝きん）医が集まって、血液疾患の領域で起こる感染症について学ぶ会です。</p>
+          <p>お酒を飲みながら、気楽に参加できる雰囲気でやっています。毎回の発表の記録は、「これまでの記録」に残していきます。</p>
+          <p>開催は1〜2か月に1回、Zoomでのオンラインです。</p>
+        </div>
+        <a class="more" href="#home" style="justify-self:start">参加するには →</a>
+      </section>
+    </div>
+
+    <!-- これまでの記録 -->
+    <div class="view" id="v-records" hidden>
+      <section>
+        <h2><svg width="28" height="28"><use href="#cocci"/></svg>これまでの記録</h2>
+        <div class="posts" id="all"></div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<footer>ちときん（JHID） ・ 血液内科 × 感染症内科</footer>
+
+<script>
+/* ===== ここを書き換えると内容が変わります ===== */
+/* 次回の予定。決まっていないときは null のままにします。
+   決まったら { date: "2026年12月18日（金）", time: "20:00〜21:30", theme: "テーマ", speaker: "発表者" } のように書きます。 */
+var NEXT = { date: "2026年11月19日（木）", time: "20:00〜", theme: "抗真菌薬の血中濃度" };
+
+/* 1回につき1記事。順番は自動で、日付の新しいものが上になります。
+   date は「年-月-日」で入力します。links は資料などのリンク（任意）。
+   sample:true は記入例の目印です。本物を入れたら消します。 */
+var POSTS = [
+  { no: "第4回", date: "2026-09-10", theme: "造血幹細胞移植後の角化型疥癬", speaker: "尾﨑正英（大阪国際がんセンター 感染症内科）",
+    count: null, /* 参加者数が分かったら数字を入れます */
+    summary: "移植後の角化型疥癬は、GVHDとの鑑別が難しくなります。皮膚に牡蠣の殻様の見た目があれば、角化型疥癬を疑うポイントかもしれません。",
+    links: [] },
+  { no: "第3回", date: "2026-06-29", theme: "空洞を伴う肺炎を発症した骨髄線維症の一例", speaker: "田中雄大（福井大学医学部附属病院 感染症・膠原病内科）",
+    count: 8,
+    summary: "ルキソリチニブとステロイドを使用している背景で発症した、空洞を伴う肺炎について、鑑別と対応を検討しました。",
+    links: [] },
+  { no: "第2回", date: "2026-03-04", theme: "CFPM RのEnterobacter cloacaeが検出された症例", speaker: "石瀬裕子（静岡がんセンター 感染症内科）",
+    count: 11,
+    summary: "CFPMのMICが高いEnterobacter cloacaeではESBLが多いことが共有されました。Double disc法の感度の問題など、議論も行いました。",
+    links: [] },
+  { no: "第1回", date: "2026-01-29", theme: "抗菌薬による血球減少", speaker: "尾﨑正英（大阪国際がんセンター 感染症内科）",
+    count: null, /* 参加者数は不明のため非表示 */
+    summary: "①抗菌薬による血球減少の機序、②抗菌薬ごとに血球減少が現れる時期の特徴について、発表がありました。",
+    links: [] }
+];
+/* ============================================= */
+
+function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+function fmt(iso) {
+  var p = iso.split("-").map(Number); var d = new Date(p[0], p[1] - 1, p[2]);
+  return p[0] + "年" + p[1] + "月" + p[2] + "日（" + "日月火水木金土"[d.getDay()] + "）";
+}
+function dlRow(dl, k, v) { dl.appendChild(el("dt", "", k)); dl.appendChild(el("dd", "", v)); }
+
+function postCard(r) {
+  var a = el("article", "card post");
+  var h = el("header"); h.appendChild(el("span", "no", r.no)); h.appendChild(el("h3", "", r.theme));
+  if (r.sample) h.appendChild(el("span", "badge", "記入例"));
+  a.appendChild(h);
+  var dl = el("dl"); dlRow(dl, "発表日", fmt(r.date)); dlRow(dl, "発表者", r.speaker); if (r.count != null) dlRow(dl, "参加者数", r.count + "名");
+  a.appendChild(dl);
+  var s = el("div", "sum"); s.appendChild(el("span", "k", "まとめ")); s.appendChild(el("p", "", r.summary)); a.appendChild(s);
+  (r.links || []).forEach(function (l) { var x = el("a", "res", l.label); x.href = l.url; x.target = "_blank"; x.rel = "noopener"; a.appendChild(x); });
+  return a;
+}
+
+var sorted = POSTS.slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; });
+function fill(id, list) {
+  var box = document.getElementById(id);
+  if (!list.length) { box.appendChild(el("p", "note", "記録はこれから残していきます。")); return; }
+  list.forEach(function (r) { box.appendChild(postCard(r)); });
+}
+fill("latest", sorted.slice(0, 2));
+fill("all", sorted);
+
+(function renderNext() {
+  var card = document.getElementById("next-card");
+  if (!NEXT) {
+    var wrap = el("div", "tbd");
+    wrap.innerHTML = '<svg width="36" height="36" aria-hidden="true"><use href="#plt"/></svg>';
+    var t = el("div"); t.appendChild(el("p", "big", "次回の日程は調整中です")); t.appendChild(el("p", "note", "決まり次第、このページでお知らせします。"));
+    wrap.appendChild(t); card.appendChild(wrap); return;
+  }
+  card.appendChild(el("div", "label", "NEXT"));
+  var dl = el("dl");
+  dlRow(dl, "日時", NEXT.date + (NEXT.time ? "　" + NEXT.time : ""));
+  if (NEXT.theme) dlRow(dl, "テーマ", NEXT.theme);
+  if (NEXT.speaker) dlRow(dl, "発表者", NEXT.speaker);
+  card.appendChild(dl);
+})();
+
+/* タブ切り替え */
+var TABS = ["home", "about", "records"];
+function route() {
+  var t = location.hash.replace("#", ""); if (TABS.indexOf(t) < 0) t = "home";
+  TABS.forEach(function (n) { document.getElementById("v-" + n).hidden = n !== t; });
+  document.querySelectorAll("nav a").forEach(function (a) {
+    if (a.dataset.tab === t) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+  });
+}
+window.addEventListener("hashchange", function () { route(); window.scrollTo(0, 0); });
+route();
+</script>
+
+</body></html>
